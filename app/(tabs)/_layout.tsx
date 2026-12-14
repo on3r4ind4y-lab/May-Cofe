@@ -34,13 +34,23 @@ export default function TabLayout() {
               backgroundColor: '#FDE8F0',
               borderTopColor: AppTheme.pinkBorder,
               borderTopWidth: 1.5,
-              height: 56 + bottomPad,
-              paddingBottom: bottomPad,
-              paddingTop: 8,
+              height: Platform.OS === 'web' ? undefined : 64 + bottomPad,
+              minHeight: 64,
+              paddingBottom: Platform.OS === 'web' ? 10 : bottomPad,
+              paddingTop: 6,
+            },
+        tabBarItemStyle: isWebWide
+          ? undefined
+          : {
+              paddingVertical: 2,
+              justifyContent: 'center',
+              alignItems: 'center',
             },
         tabBarLabelStyle: {
-          fontSize: isWebWide ? 13 : 12,
+          fontSize: isWebWide ? 13 : 10.5,
+          lineHeight: isWebWide ? 16 : 14,
           fontWeight: '700',
+          marginTop: 2,
         },
       }}>
       <Tabs.Screen

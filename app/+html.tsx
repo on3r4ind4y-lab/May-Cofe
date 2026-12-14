@@ -35,9 +35,22 @@ export default function Root({ children }: { children: ReactNode }) {
 }
 
 const responsiveBackground = `
+html, body, #root {
+  height: 100%;
+  height: 100dvh;
+}
 html, body {
   overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 767px) {
+  [role="tablist"] {
+    height: auto !important;
+    min-height: 64px;
+    padding-top: 6px !important;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box;
+  }
 }
 body {
   background-color: #DCE8C9;
