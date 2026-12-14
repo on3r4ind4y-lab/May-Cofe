@@ -47,9 +47,9 @@ html, body {
 @media (max-width: 767px) {
   [role="tablist"] {
     height: auto !important;
-    min-height: 64px;
-    padding-top: 6px !important;
-    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 58px;
+    padding-top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 6px !important;
     box-sizing: border-box;
   }
 }

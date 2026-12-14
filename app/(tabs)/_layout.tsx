@@ -13,7 +13,7 @@ export default function TabLayout() {
   const { cartCount, orders, occupiedSeatsCount } = useOrder();
   const isWebWide = Platform.OS === 'web' && width >= 768;
   const totalHistoryCount = orders.length;
-  const bottomPad = Math.max(Platform.OS === 'ios' ? 24 : 8, insets.bottom + 6);
+  const topPad = Math.max(Platform.OS === 'ios' ? 44 : 10, insets.top + 6);
 
   return (
     <Tabs
@@ -21,7 +21,8 @@ export default function TabLayout() {
         tabBarActiveTintColor: AppTheme.primaryDark,
         tabBarInactiveTintColor: AppTheme.textSecondary,
         headerShown: false,
-        tabBarPosition: isWebWide ? 'top' : 'bottom',
+        tabBarPosition: 'top',
+        tabBarLabelPosition: isWebWide ? 'beside-icon' : 'below-icon',
         tabBarStyle: isWebWide
           ? {
               backgroundColor: '#FDE8F0',
@@ -32,25 +33,27 @@ export default function TabLayout() {
             }
           : {
               backgroundColor: '#FDE8F0',
-              borderTopColor: AppTheme.pinkBorder,
-              borderTopWidth: 1.5,
-              height: Platform.OS === 'web' ? undefined : 64 + bottomPad,
-              minHeight: 64,
-              paddingBottom: Platform.OS === 'web' ? 10 : bottomPad,
-              paddingTop: 6,
+              borderBottomColor: AppTheme.pinkBorder,
+              borderBottomWidth: 1.5,
+              height: Platform.OS === 'web' ? undefined : 58 + topPad,
+              minHeight: 58,
+              paddingTop: Platform.OS === 'web' ? 8 : topPad,
+              paddingBottom: 6,
+              paddingHorizontal: 4,
             },
         tabBarItemStyle: isWebWide
           ? undefined
           : {
               paddingVertical: 2,
+              paddingHorizontal: 2,
               justifyContent: 'center',
               alignItems: 'center',
             },
         tabBarLabelStyle: {
-          fontSize: isWebWide ? 13 : 10.5,
-          lineHeight: isWebWide ? 16 : 14,
+          fontSize: isWebWide ? 13 : 10,
+          lineHeight: isWebWide ? 16 : 13,
           fontWeight: '700',
-          marginTop: 2,
+          marginTop: isWebWide ? 0 : 2,
         },
       }}>
       <Tabs.Screen
