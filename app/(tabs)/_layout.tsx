@@ -19,7 +19,8 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: AppTheme.primaryDark,
-        tabBarInactiveTintColor: AppTheme.textSecondary,
+        tabBarInactiveTintColor: '#5B6E4E',
+        tabBarActiveBackgroundColor: '#FFFFFF',
         headerShown: false,
         tabBarPosition: 'top',
         tabBarLabelPosition: isWebWide ? 'beside-icon' : 'below-icon',
@@ -28,23 +29,29 @@ export default function TabLayout() {
               backgroundColor: '#FDE8F0',
               borderBottomColor: AppTheme.pinkBorder,
               borderBottomWidth: 1.5,
-              height: 58,
+              height: 60,
               paddingHorizontal: 24,
+              paddingVertical: 6,
             }
           : {
               backgroundColor: '#FDE8F0',
               borderBottomColor: AppTheme.pinkBorder,
               borderBottomWidth: 1.5,
-              height: Platform.OS === 'web' ? undefined : 58 + topPad,
-              minHeight: 58,
+              height: Platform.OS === 'web' ? undefined : 62 + topPad,
+              minHeight: 62,
               paddingTop: Platform.OS === 'web' ? 8 : topPad,
-              paddingBottom: 6,
-              paddingHorizontal: 4,
+              paddingBottom: 8,
+              paddingHorizontal: 6,
             },
         tabBarItemStyle: isWebWide
-          ? undefined
+          ? {
+              borderRadius: 14,
+              marginHorizontal: 4,
+            }
           : {
-              paddingVertical: 2,
+              borderRadius: 12,
+              marginHorizontal: 2,
+              paddingVertical: 4,
               paddingHorizontal: 2,
               justifyContent: 'center',
               alignItems: 'center',

@@ -76,7 +76,11 @@ export default function AdminDashboardScreen() {
                   <Pressable
                     key={item.id}
                     onPress={() => setActiveTab(item.id)}
-                    style={[styles.mobileTab, active && styles.mobileTabActive]}>
+                    style={({ pressed }) => [
+                      styles.mobileTab,
+                      active && styles.mobileTabActive,
+                      pressed && styles.mobileTabPressed,
+                    ]}>
                     <Text
                       numberOfLines={1}
                       style={[styles.mobileTabText, active && styles.mobileTabTextActive]}>
@@ -250,20 +254,32 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 10,
-    paddingVertical: 10,
+    paddingVertical: 11,
     borderRadius: 12,
-    backgroundColor: AppTheme.background,
-    borderWidth: 1,
-    borderColor: AppTheme.border,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: AppTheme.primary,
+    shadowColor: '#1E3A14',
+    shadowOpacity: 0.08,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 4,
+    elevation: 2,
   },
   mobileTabActive: {
     backgroundColor: AppTheme.primary,
-    borderColor: AppTheme.primary,
+    borderColor: AppTheme.primaryDark,
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+    elevation: 4,
+  },
+  mobileTabPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
   },
   mobileTabText: {
     fontSize: 12.5,
-    fontWeight: '700',
-    color: AppTheme.text,
+    fontWeight: '800',
+    color: AppTheme.primaryDark,
   },
   mobileTabTextActive: {
     color: '#FFFFFF',
@@ -273,10 +289,10 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     padding: 16,
-    paddingBottom: 72,
+    paddingBottom: 104,
   },
   contentContainerMobile: {
     padding: 12,
-    paddingBottom: 76,
+    paddingBottom: 108,
   },
 });

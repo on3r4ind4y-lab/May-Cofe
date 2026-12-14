@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 16,
-    paddingBottom: 32,
+    paddingBottom: 104,
     gap: 12,
   },
   summaryCard: {

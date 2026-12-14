@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
   FlatList,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -157,7 +158,7 @@ export default function MenuScreen() {
           columnWrapperStyle={styles.gridRow}
           contentContainerStyle={[
             styles.listContent,
-            showBottomBar && { paddingBottom: 96 },
+            showBottomBar && { paddingBottom: Platform.OS === 'web' ? 168 : 96 },
           ]}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
@@ -417,7 +418,7 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingHorizontal: 16,
-    paddingBottom: 24,
+    paddingBottom: Platform.OS === 'web' ? 104 : 24,
     gap: 12,
   },
   gridRow: {
@@ -493,10 +494,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 16,
     right: 16,
-    bottom: 14,
+    bottom: Platform.OS === 'web' ? 76 : 14,
     backgroundColor: AppTheme.primaryDark,
     borderRadius: 18,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: AppTheme.pinkBorder,
     paddingHorizontal: 16,
     paddingVertical: 14,

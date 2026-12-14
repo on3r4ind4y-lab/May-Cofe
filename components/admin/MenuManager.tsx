@@ -121,7 +121,13 @@ export function MenuManager() {
           value={search}
           onChangeText={setSearch}
         />
-        <Pressable style={[styles.addBtn, isMobile && styles.addBtnMobile]} onPress={openCreateModal}>
+        <Pressable
+          style={({ pressed }) => [
+            styles.addBtn,
+            isMobile && styles.addBtnMobile,
+            pressed && styles.btnPressed,
+          ]}
+          onPress={openCreateModal}>
           <Text style={styles.addBtnText}>+ Thêm món mới</Text>
         </Pressable>
       </View>
@@ -177,11 +183,15 @@ export function MenuManager() {
                 </View>
 
                 <View style={styles.btnGroup}>
-                  <Pressable style={styles.editBtn} onPress={() => openEditModal(product)}>
-                    <Text style={styles.editBtnText}>Sửa</Text>
+                  <Pressable
+                    style={({ pressed }) => [styles.editBtn, pressed && styles.btnPressed]}
+                    onPress={() => openEditModal(product)}>
+                    <Text style={styles.editBtnText}>✏️ Sửa</Text>
                   </Pressable>
-                  <Pressable style={styles.deleteBtn} onPress={() => handleDelete(product)}>
-                    <Text style={styles.deleteBtnText}>Xóa</Text>
+                  <Pressable
+                    style={({ pressed }) => [styles.deleteBtn, pressed && styles.btnPressed]}
+                    onPress={() => handleDelete(product)}>
+                    <Text style={styles.deleteBtnText}>🗑️ Xóa</Text>
                   </Pressable>
                 </View>
               </View>
@@ -328,14 +338,25 @@ const styles = StyleSheet.create({
   },
   addBtn: {
     backgroundColor: AppTheme.primary,
-    paddingHorizontal: 16,
-    height: 44,
+    borderWidth: 1.5,
+    borderColor: AppTheme.primaryDark,
+    paddingHorizontal: 18,
+    height: 46,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
+    shadowColor: '#1E3A14',
+    shadowOpacity: 0.18,
+    shadowOffset: { width: 0, height: 3 },
+    shadowRadius: 6,
+    elevation: 4,
   },
   addBtnMobile: {
     width: '100%',
+  },
+  btnPressed: {
+    opacity: 0.82,
+    transform: [{ scale: 0.97 }],
   },
   addBtnText: {
     color: '#FFFFFF',
@@ -419,29 +440,43 @@ const styles = StyleSheet.create({
   },
   btnGroup: {
     flexDirection: 'row',
-    gap: 6,
+    gap: 8,
   },
   editBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 8,
-    backgroundColor: AppTheme.surfaceMuted,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: '#EAF5D6',
+    borderWidth: 1.5,
+    borderColor: AppTheme.primary,
+    shadowColor: '#1E3A14',
+    shadowOpacity: 0.08,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 3,
+    elevation: 2,
   },
   editBtnText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: AppTheme.text,
+    fontSize: 13,
+    fontWeight: '800',
+    color: AppTheme.primaryDark,
   },
   deleteBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 8,
-    backgroundColor: AppTheme.dangerLight,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: '#FEE2E2',
+    borderWidth: 1.5,
+    borderColor: '#EF4444',
+    shadowColor: '#991B1B',
+    shadowOpacity: 0.08,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 3,
+    elevation: 2,
   },
   deleteBtnText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: AppTheme.danger,
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#B91C1C',
   },
   modalBackdrop: {
     flex: 1,
