@@ -1,4 +1,4 @@
-const CACHE_NAME = 'may-cafe-pwa-v1';
+const CACHE_NAME = 'may-cafe-pwa-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

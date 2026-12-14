@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 export default function Root({ children }: { children: ReactNode }) {
   const { bodyAttributes, bodyNodes, htmlAttributes, headNodes } = useServerDocumentContext();
+  const baseUrl = process.env.EXPO_PUBLIC_BASE_URL || '';
 
   return (
     <html lang="vi" {...htmlAttributes}>
@@ -20,8 +21,8 @@ export default function Root({ children }: { children: ReactNode }) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Mây Cafe" />
-        <link rel="manifest" href="/May-Cofe/manifest.json" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/May-Cofe/apple-touch-icon.png" />
+        <link rel="manifest" href={`${baseUrl}/manifest.json`} />
+        <link rel="apple-touch-icon" sizes="180x180" href={`${baseUrl}/apple-touch-icon.png`} />
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />
         {headNodes}
