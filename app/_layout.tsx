@@ -51,7 +51,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (Platform.OS === 'web' && typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {
+      const basePath = window.location.pathname.startsWith('/May-Cofe') ? '/May-Cofe' : '';
+      navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => {
         // Ignore service worker registration errors in unsupported contexts
       });
     }
