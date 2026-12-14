@@ -25,21 +25,23 @@ export default function AdminDashboardScreen() {
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <View style={styles.page}>
         {/* Header */}
-        <View style={styles.header}>
-          <View>
+        <View style={[styles.header, !isDesktop && styles.headerMobile]}>
+          <View style={styles.headerTitleWrap}>
             <Text style={styles.headerSub}>Merchant & Admin Portal</Text>
-            <Text style={styles.headerTitle}>
+            <Text style={[styles.headerTitle, !isDesktop && styles.headerTitleMobile]}>
               Quản lý quán <Text style={styles.headerBrand}>Mây Cafe and tea</Text>
             </Text>
           </View>
           <View style={styles.statusChip}>
             <View style={styles.statusDot} />
-            <Text style={styles.statusChipText}>Đang mở cửa • Realtime</Text>
+            <Text style={styles.statusChipText}>
+              {isDesktop ? 'Đang mở cửa • Realtime' : 'Đang mở cửa'}
+            </Text>
           </View>
         </View>
 
         <View style={[styles.body, isDesktop && styles.bodyDesktop]}>
-          {/* Navigation: Sidebar on Desktop Web, Top Tabs on Mobile */}
+          {/* Navigation: Sidebar on Desktop Web, Segmented Tabs on Mobile */}
           {isDesktop ? (
             <View style={styles.sidebar}>
               {navItems.map((item) => {
@@ -67,10 +69,7 @@ export default function AdminDashboardScreen() {
               })}
             </View>
           ) : (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.mobileTabs}>
+            <View style={styles.mobileTabs}>
               {navItems.map((item) => {
                 const active = activeTab === item.id;
                 return (
@@ -78,20 +77,25 @@ export default function AdminDashboardScreen() {
                     key={item.id}
                     onPress={() => setActiveTab(item.id)}
                     style={[styles.mobileTab, active && styles.mobileTabActive]}>
-                    <Text style={[styles.mobileTabText, active && styles.mobileTabTextActive]}>
+                    <Text
+                      numberOfLines={1}
+                      style={[styles.mobileTabText, active && styles.mobileTabTextActive]}>
                       {item.icon} {item.label}
                       {item.badge !== undefined && item.badge > 0 ? ` (${item.badge})` : ''}
                     </Text>
                   </Pressable>
                 );
               })}
-            </ScrollView>
+            </View>
           )}
 
           {/* Main Content */}
           <ScrollView
             style={styles.contentScroll}
-            contentContainerStyle={styles.contentContainer}
+            contentContainerStyle={[
+              styles.contentContainer,
+              !isDesktop && styles.contentContainerMobile,
+            ]}
             showsVerticalScrollIndicator={false}>
             {activeTab === 'menu' && <MenuManager />}
             {activeTab === 'analytics' && <RevenueAnalytics />}
@@ -120,12 +124,21 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: AppTheme.border,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
+    gap: 8,
+  },
+  headerMobile: {
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  headerTitleWrap: {
+    flexShrink: 1,
+    minWidth: 180,
   },
   headerSub: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '600',
     color: AppTheme.textSecondary,
   },
@@ -133,6 +146,9 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '800',
     color: AppTheme.text,
+  },
+  headerTitleMobile: {
+    fontSize: 17,
   },
   headerBrand: {
     fontFamily: 'PlayfairDisplay_700Bold_Italic',
@@ -219,7 +235,10 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   mobileTabs: {
-    paddingHorizontal: 16,
+    flexDirection: 'row',
+    flexShrink: 0,
+    alignItems: 'center',
+    paddingHorizontal: 12,
     paddingVertical: 10,
     gap: 8,
     backgroundColor: AppTheme.surface,
@@ -227,9 +246,12 @@ const styles = StyleSheet.create({
     borderBottomColor: AppTheme.border,
   },
   mobileTab: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: 12,
     backgroundColor: AppTheme.background,
     borderWidth: 1,
     borderColor: AppTheme.border,
@@ -239,7 +261,7 @@ const styles = StyleSheet.create({
     borderColor: AppTheme.primary,
   },
   mobileTabText: {
-    fontSize: 13,
+    fontSize: 12.5,
     fontWeight: '700',
     color: AppTheme.text,
   },
@@ -251,6 +273,10 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     padding: 16,
-    paddingBottom: 32,
+    paddingBottom: 72,
+  },
+  contentContainerMobile: {
+    padding: 12,
+    paddingBottom: 76,
   },
 });

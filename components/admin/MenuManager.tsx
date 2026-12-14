@@ -10,6 +10,7 @@ import {
   Switch,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from 'react-native';
 
@@ -31,6 +32,8 @@ const EMPTY_FORM: ProductInput = {
 };
 
 export function MenuManager() {
+  const { width } = useWindowDimensions();
+  const isMobile = width < 640;
   const { products, toggleProductAvailability, addProduct, updateProduct, deleteProduct } =
     useOrder();
 
@@ -110,15 +113,15 @@ export function MenuManager() {
   return (
     <View style={styles.container}>
       {/* Top Bar */}
-      <View style={styles.topBar}>
+      <View style={[styles.topBar, isMobile && styles.topBarMobile]}>
         <TextInput
-          style={styles.searchInput}
+          style={[styles.searchInput, isMobile && styles.searchInputMobile]}
           placeholder="Tìm món cần chỉnh sửa hoặc bật/tắt hết hàng..."
           placeholderTextColor={AppTheme.textMuted}
           value={search}
           onChangeText={setSearch}
         />
-        <Pressable style={styles.addBtn} onPress={openCreateModal}>
+        <Pressable style={[styles.addBtn, isMobile && styles.addBtnMobile]} onPress={openCreateModal}>
           <Text style={styles.addBtnText}>+ Thêm món mới</Text>
         </Pressable>
       </View>
@@ -133,7 +136,7 @@ export function MenuManager() {
             <View key={product.id} style={styles.rowCard}>
               <Image source={{ uri: product.image_url }} style={styles.thumb} />
 
-              <View style={styles.info}>
+              <View style={[styles.info, isMobile && styles.infoMobile]}>
                 <View style={styles.titleRow}>
                   <Text style={styles.name} numberOfLines={1}>
                     {product.name}
@@ -157,12 +160,12 @@ export function MenuManager() {
                   </View>
                 </View>
 
-                <Text style={styles.meta}>
+                <Text style={styles.meta} numberOfLines={1}>
                   {catName} • {formatVND(product.base_price)}
                 </Text>
               </View>
 
-              <View style={styles.controls}>
+              <View style={[styles.controls, isMobile && styles.controlsMobile]}>
                 <View style={styles.switchWrap}>
                   <Text style={styles.switchLabel}>Còn hàng</Text>
                   <Switch
@@ -303,6 +306,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 10,
   },
+  topBarMobile: {
+    flexDirection: 'column',
+  },
   searchInput: {
     flex: 1,
     minWidth: 220,
@@ -315,6 +321,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: AppTheme.text,
   },
+  searchInputMobile: {
+    flex: 0,
+    minWidth: 0,
+    width: '100%',
+  },
   addBtn: {
     backgroundColor: AppTheme.primary,
     paddingHorizontal: 16,
@@ -322,6 +333,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  addBtnMobile: {
+    width: '100%',
   },
   addBtnText: {
     color: '#FFFFFF',
@@ -353,6 +367,9 @@ const styles = StyleSheet.create({
     minWidth: 180,
     gap: 4,
   },
+  infoMobile: {
+    minWidth: 0,
+  },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -382,6 +399,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
+  },
+  controlsMobile: {
+    width: '100%',
+    justifyContent: 'space-between',
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: AppTheme.border,
   },
   switchWrap: {
     flexDirection: 'row',
